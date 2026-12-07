@@ -29,11 +29,14 @@ RUN set -eux && \
     apk add tcpdump && \
     apk add tzdata && \
     apk add busybox-extras && \
+    apk add bind-tools && \
+    apk add drill && \
     apk add curl && \
     apk add bash && \
+    apk add util-linux && \
     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
     echo "Asia/Shanghai" > /etc/timezone && \
-    date \
+    date
 
 WORKDIR /
 COPY --from=build /app/consumer .
